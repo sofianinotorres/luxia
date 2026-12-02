@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1b24">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Luxia · Fototerapia facial inteligente</title>
+<style>
+:root{--ink:#10222b;--mut:#5b6b73;--line:#dde6ea;--bg:#f6f9fa;--blue:#1d6fe0;--red:#d9453d;--ok:#0f8a63;--night:#0d1b24}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:18px;font-weight:700}
+p{margin:0}.mut{color:var(--mut)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;margin-right:auto}
+header nav{display:flex;gap:20px}header nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}header nav a:hover{color:var(--ink)}
+.pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:#eaf0f3;color:var(--mut)}.pill.ok{background:#d8f3e8;color:var(--ok)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:12px 22px;background:var(--ink);color:#fff;font-weight:700}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{padding:8px 16px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:72px 0 56px}
+.hero p.lead{font-size:19px;color:var(--mut);margin:18px 0 28px;max-width:520px}.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.kv:last-child{border:0}.kv span{color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+section{padding:56px 0;border-top:1px solid var(--line)}section>.wrap>p.mut{margin:10px 0 28px;max-width:560px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.prog{cursor:pointer;border-top:5px solid var(--c);transition:box-shadow .15s}.prog:hover{box-shadow:0 6px 20px rgba(16,34,43,.08)}.prog.on{outline:2px solid var(--ink)}
+.prog h3{display:flex;justify-content:space-between;align-items:center}.prog p{margin:8px 0 12px;color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:7px;background:var(--bg);margin:0 6px 6px 0}.tag.w{background:#fde4e2;color:#a3322b}
+.on-t{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.ck{display:flex;gap:12px;align-items:center;padding:8px 0;font-size:15px}.ck input{width:20px;height:20px;accent-color:var(--ink)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 18px}.seg button{flex:1;padding:10px;border:0;background:#fff;font-weight:600;color:var(--mut)}.seg .on{background:var(--ink);color:#fff}
+.night{background:var(--night);color:#fff;border:0;text-align:center}.night .mut,.night small{color:#8da3b0}
+.ringw{position:relative;width:230px;height:230px;margin:10px auto}.ringw svg{transform:rotate(-90deg)}
+.ringc{position:absolute;inset:0;display:grid;place-content:center}.ringc b{font-size:46px;line-height:1;font-weight:800}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.mini div{background:#16293a;border-radius:10px;padding:10px 4px}.mini small{display:block;font-size:12px}.mini b{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}.stats b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+.note{background:#fff6dd;color:#7a5b00;border-radius:10px;padding:14px 16px;font-size:14px;margin-top:24px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#toast.on{opacity:1}
+
+header{background:rgba(13,27,36,.88);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{color:#fff;letter-spacing:-.02em}header nav a{color:#9fb3c0}header nav a:hover{color:#fff}
+header .pill{background:rgba(255,255,255,.1);color:#c5d3dc}header .pill.ok{background:rgba(15,138,99,.3);color:#7be0b8}
+header .btn{background:#fff;color:var(--night)}
+.hero-wrap{color:#fff;overflow:hidden;background:radial-gradient(55% 90% at 85% 15%,rgba(77,147,245,.38),transparent 62%),radial-gradient(45% 70% at 100% 100%,rgba(217,69,61,.3),transparent 62%),var(--night)}
+.hero{padding:84px 0 72px}.hero h1{font-size:clamp(68px,12vw,132px);letter-spacing:-.045em;line-height:.95}
+.hero-wrap .lead{color:#b4c4cf;font-size:20px}
+.hero-wrap .btn{background:#fff;color:var(--night)}.hero-wrap .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:40px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden}
+.strip>div{background:#0f202b;padding:14px 16px}.strip small{display:block;color:#8da3b0;font-size:12px}.strip b{font-size:18px}.strip .bar{background:rgba(255,255,255,.16);margin:6px 0 0}
+.art{position:relative}.art::before{content:"";position:absolute;inset:-8%;background:radial-gradient(circle,rgba(77,147,245,.4),transparent 66%)}
+.dev{position:relative;display:block;width:100%;max-width:320px;margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.led{animation:glow 3s ease-in-out infinite}@keyframes glow{0%,100%{opacity:.4}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.led{animation:none}}
+.card{border-radius:18px;box-shadow:0 1px 2px rgba(16,34,43,.05),0 14px 34px -16px rgba(16,34,43,.18);border-color:#e3ebef}
+.hero-wrap .card,.night{box-shadow:none}.night{box-shadow:0 34px 60px -30px rgba(29,111,224,.55);background:linear-gradient(160deg,#0f2233,#0b1620)}
+#programas{background:var(--bg);border:0}#sesion{background:linear-gradient(180deg,#e9f1fb,#fff 90%);border:0}#evolucion{border:0}
+.ico{width:46px;height:46px;border-radius:50%;margin-bottom:14px;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 58%);box-shadow:0 10px 24px -6px var(--c)}
+.prog{border-top-width:0}.prog.on{box-shadow:0 0 0 2px var(--c),0 18px 40px -16px var(--c)}
+.stats .card{background:linear-gradient(180deg,#fff,#f1f7fc)}.stats b{color:var(--blue)}
+footer{background:var(--night);border:0;color:#8da3b0}
+@media(max-width:800px){.strip{grid-template-columns:1fr 1fr}.art{max-width:240px;margin:0 auto}.hero{padding:48px 0 44px}.hero,.two{grid-template-columns:1fr}.hero{padding:44px 0 36px}.stats{grid-template-columns:1fr}header nav{order:3;width:100%;overflow-x:auto;gap:18px;padding-bottom:10px}}
+</style></head>
+<body><div id="app"></div><div id="toast"></div>
+<script>
+const SVC='6e400001-b5a3-f393-e0a9-e50e24dcca9e',TX='6e400002-b5a3-f393-e0a9-e50e24dcca9e',RX='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+const PROG={
+ acne:{n:'Acné',c:'var(--blue)',d:'8 sesiones en 4 semanas. Alterna luz azul y luz roja.',tags:['Luz azul / roja','Calor 38 °C','Vibración suave'],warn:'Microcorriente bloqueada',heat:38,mc:0},
+ tono:{n:'Tonificación',c:'var(--red)',d:'Microcorriente y luz roja para piel sin lesiones activas.',tags:['Luz roja','Microcorriente ≤ 300 µA','Ondas'],heat:30,mc:1},
+ rel:{n:'Relajación',c:'#c98a00',d:'Calor suave y vibración por pulsos. Sin luz ni corriente.',tags:['Calor 40 °C','Pulsos'],heat:40,mc:0}};
+const ZONES=['Mejilla derecha','Mejilla izquierda','Frente','Mandíbula'],TOTAL=600;
+const CK=['No tomo medicamentos fotosensibilizantes','No hay heridas abiertas en la zona','Mantendré los ojos cerrados'];
+let P='acne',chk=[0,0,0],inten=2,demo=true,ch=null,q=Promise.resolve();
+let st={b:78,t:24,c:0,ch:0},run=false,paused=false,el=0,hist=[];
+try{hist=JSON.parse(localStorage.getItem('mf_hist')||'[]')}catch(e){}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const num=n=>n.toFixed(1).replace('.',',');
+const set=(id,v)=>{const e=document.getElementById(id);if(!e)return;typeof v==='function'?v(e):e.textContent=v};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
+function send(t){if(ch)q=q.then(()=>ch.writeValue(new TextEncoder().encode(t+'\n'))).catch(()=>{})}
+async function connect(){
+ if(!navigator.bluetooth){toast('Abre esta página en Chrome (Android o computador)');return}
+ try{
+  const d=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}]});
+  const sv=await(await d.gatt.connect()).getPrimaryService(SVC);
+  ch=await sv.getCharacteristic(TX);const rx=await sv.getCharacteristic(RX);
+  await rx.startNotifications();
+  rx.addEventListener('characteristicvaluechanged',e=>parse(new TextDecoder().decode(e.target.value)));
+  d.addEventListener('gattserverdisconnected',()=>{ch=null;demo=true;R();toast('Bluetooth desconectado')});
+  demo=false;R();toast('Dispositivo conectado')
+ }catch(e){toast('No se pudo conectar')}
+}
+function parse(m){m.trim().split(';').forEach(p=>{const[k,v]=p.split('=');
+ if(k==='T')st.t=parseFloat(v);if(k==='B')st.b=parseInt(v);if(k==='C')st.c=+v;if(k==='CH')st.ch=+v});upd()}
+function pick(k){P=k;send('PROG:'+k);R()}
+function setInt(i){inten=i;send('INT:'+i);R()}
+function start(){
+ if(!chk.every(Boolean)){toast('Marca las tres casillas de seguridad');return}
+ if(PROG[P].mc&&st.ch){toast('Desconecta el cargador para usar microcorriente');return}
+ run=true;paused=false;el=0;send('PROG:'+P);send('INT:'+inten);send('START');R()}
+function pause(){paused=!paused;send(paused?'PAUSE':'RESUME');R()}
+function finish(){
+ if(el>0)hist.push({f:new Date().toLocaleDateString('es-CO'),p:PROG[P].n,d:+(4*el/TOTAL).toFixed(2),min:Math.max(1,Math.round(el/60))});
+ try{localStorage.setItem('mf_hist',JSON.stringify(hist))}catch(e){}
+ run=false;send('STOP');R();document.getElementById('evolucion').scrollIntoView()}
+setInterval(()=>{
+ if(run&&!paused){el++;if(el>=TOTAL){toast('Sesión completada');finish();return}}
+ if(demo){st.c=run?1:0;st.t+=((run?PROG[P].heat:24)-st.t)*0.08}
+ upd()},1000);
+function upd(){
+ const f=run?el/TOTAL:0,z=Math.min(3,Math.floor(el/150));
+ set('ring',e=>e.style.strokeDashoffset=553*(1-f));
+ set('dose',num(4*f));set('time',run?fmt(TOTAL-el)+' restan':'Sin sesión activa');
+ set('zone',run?ZONES[z]:'En espera');set('next',run?ZONES[Math.min(3,z+1)]:ZONES[0]);
+ set('temp',num(st.t)+' °C');set('cont',st.c?'Piel OK':'Sin piel');
+ set('bat',st.b+'%');set('batbar',e=>e.style.width=st.b+'%');set('tmp',num(st.t)+' °C');set('con',st.c?'Piel OK':'Sin piel');
+}
+function csv(){const t='Fecha,Programa,Minutos,Dosis J/cm2\n'+hist.map(x=>[x.f,x.p,x.min,x.d].join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='informe-masajeador.csv';a.click()}
+function R(){
+ const p=PROG[P],tot=hist.reduce((a,x)=>a+x.d,0),mx=Math.max(4,...hist.map(x=>x.d));
+ const leds=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,x=(150+96*Math.cos(a)).toFixed(1),y=(150+96*Math.sin(a)).toFixed(1),c=i%2?'#ff5b50':'#4d93f5',d=`animation-delay:${(i*.25).toFixed(2)}s`;return `<circle class="led" cx="${x}" cy="${y}" r="15" fill="${c}" filter="url(#gl)" style="${d}"/><circle class="led" cx="${x}" cy="${y}" r="8" fill="${c}" style="${d}"/>`}).join('');
+ const bars=hist.slice(-12).map((x,i)=>{const h=Math.round(x.d/mx*90);return `<rect x="${i*30+6}" y="${100-h}" width="20" height="${h}" rx="4" fill="#1d6fe0"/>`}).join('');
+ document.getElementById('app').innerHTML=`
+<header><div class="wrap"><span class="logo">Luxia</span>
+ <nav><a href="#dispositivo">Dispositivo</a><a href="#programas">Programas</a><a href="#sesion">Sesión</a><a href="#evolucion">Evolución</a></nav>
+ <span class="pill ${demo?'':'ok'}">${demo?'Modo demo':'Conectado'}</span>
+ <button class="btn sm" onclick="connect()">${demo?'Conectar':'Reconectar'}</button></div></header>
+<main>
+<div class="hero-wrap" id="dispositivo"><div class="wrap hero"><div>
+ <h1>Luxia</h1>
+ <p class="lead">Fototerapia facial inteligente. Elige un programa de luz, calor y vibración, inicia la sesión y sigue tu progreso por Bluetooth.</p>
+ <div class="acts"><button class="btn" onclick="connect()">Conectar dispositivo</button><a href="#sesion"><button class="btn alt">Ir a la sesión</button></a></div>
+ <div class="strip">
+  <div><small>Batería</small><b id="bat">${st.b}%</b><div class="bar"><i id="batbar" style="width:${st.b}%"></i></div></div>
+  <div><small>Disco</small><b id="tmp">${num(st.t)} °C</b></div>
+  <div><small>Contacto</small><b id="con">${st.c?'Piel OK':'Sin piel'}</b></div>
+  <div><small>Cargador</small><b>${st.ch?'Conectado':'Desconectado'}</b></div></div></div>
+ <div class="art"><svg class="dev" viewBox="0 0 300 420" aria-hidden="true"><defs>
+  <radialGradient id="g1" cx="40%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b3c2cd"/></radialGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef3"/><stop offset="1" stop-color="#93a6b3"/></linearGradient>
+  <filter id="gl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <rect x="120" y="250" width="60" height="160" rx="30" fill="url(#g2)"/>
+  <circle cx="150" cy="150" r="144" fill="url(#g1)"/><circle cx="150" cy="150" r="126" fill="#0d1b24"/>
+  ${leds}
+  <circle cx="150" cy="150" r="56" fill="#16293a" stroke="#2a4156" stroke-width="3"/><circle cx="150" cy="150" r="13" fill="#8da3b0"/></svg></div></div></div>
+
+<section id="programas"><div class="wrap"><h2>Programas</h2><p class="mut">Cada programa define el tipo de luz, el calor y la vibración. El activo se usará en tu próxima sesión.</p>
+ <div class="grid3">${Object.entries(PROG).map(([k,x])=>`<div class="card prog ${P===k?'on':''}" style="--c:${x.c}" onclick="pick('${k}')"><div class="ico"></div><h3>${x.n}${P===k?'<span class="on-t">Activo</span>':''}</h3><p>${x.d}</p>${x.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${x.warn?`<span class="tag w">${x.warn}</span>`:''}</div>`).join('')}</div></div></section>
+
+<section id="sesion"><div class="wrap"><h2>Sesión</h2><p class="mut">Programa activo: <b>${p.n}</b>. Confirma la seguridad y empieza.</p>
+ <div class="two"><div class="card"><h3 style="margin-bottom:6px">Antes de empezar</h3>
+  ${CK.map((t,i)=>`<label class="ck"><input type="checkbox" ${chk[i]?'checked':''} ${run?'disabled':''} onchange="chk[${i}]=this.checked?1:0">${t}</label>`).join('')}
+  <h3 style="margin:20px 0 4px">Intensidad</h3>
+  <div class="seg">${['Baja','Media','Alta'].map((l,i)=>`<button class="${inten===i+1?'on':''}" onclick="setInt(${i+1})">${l}</button>`).join('')}</div>
+  ${run?`<div style="display:flex;gap:10px"><button class="btn alt" onclick="finish()">Terminar</button><button class="btn" onclick="pause()">${paused?'Reanudar':'Pausar'}</button></div>`:`<button class="btn" onclick="start()">Iniciar sesión</button>`}</div>
+ <div class="card night"><small>${paused?'En pausa':run?'En curso':'Listo para empezar'}</small><h3 id="zone" style="font-size:22px">En espera</h3>
+  <div class="ringw"><svg width="230" height="230" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="#1c3142" stroke-width="14"/><circle id="ring" cx="100" cy="100" r="88" fill="none" stroke="#4d93f5" stroke-width="14" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/></svg>
+   <div class="ringc"><small>Dosis</small><b id="dose">0,0</b><small>de 4,0 J/cm²</small></div></div>
+  <p id="time" class="mut">Sin sesión activa</p>
+  <div class="mini"><div><small>Temperatura</small><b id="temp">${num(st.t)} °C</b></div><div><small>Contacto</small><b id="cont">${st.c?'Piel OK':'Sin piel'}</b></div><div><small>Siguiente zona</small><b id="next">${ZONES[0]}</b></div></div></div></div>
+ <div class="note">La microcorriente nunca se activa con el cargador conectado ni sobre lesiones abiertas. Este equipo complementa el tratamiento del dermatólogo.</div></div></section>
+
+<section id="evolucion"><div class="wrap"><h2>Evolución</h2><p class="mut">Tus sesiones se guardan en este dispositivo.</p>
+ <div class="stats"><div class="card"><span class="mut">Sesiones</span><b>${hist.length}</b></div><div class="card"><span class="mut">Dosis total (J/cm²)</span><b>${num(tot)}</b></div><div class="card"><span class="mut">Minutos de uso</span><b>${hist.reduce((a,x)=>a+x.min,0)}</b></div></div>
+ <div class="two"><div class="card"><h3 style="margin-bottom:12px">Dosis por sesión</h3>${hist.length?`<svg viewBox="0 0 370 104" width="100%">${bars}</svg>`:'<p class="mut">Aún no hay sesiones. Termina una para ver la gráfica.</p>'}</div>
+ <div class="card"><h3 style="margin-bottom:8px">Últimas sesiones</h3>${hist.length?`<table><tr><th>Fecha</th><th>Programa</th><th>Dosis</th></tr>${hist.slice().reverse().slice(0,6).map(x=>`<tr><td>${x.f}</td><td>${x.p}</td><td>${num(x.d)} J/cm²</td></tr>`).join('')}</table>`:'<p class="mut">Sin sesiones registradas.</p>'}</div></div>
+ <div style="margin-top:20px"><button class="btn" onclick="csv()">Descargar informe (CSV)</button></div></div></section>
+</main>
+<footer><div class="wrap">Luxia · Masajeador Facial Inteligente · Ingeniería Biomédica, Universidad Manuela Beltrán</div></footer>`;
+ upd()}
+R();
+</script></body></html>
